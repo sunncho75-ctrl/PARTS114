@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>현대기사 부품 검색</title>
+<title>현대기아 부품검색</title>
 <meta name="theme-color" content="#0B0D12">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="부품검색">
+<meta name="apple-mobile-web-app-title" content="현대기아 부품검색">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -31,22 +31,26 @@
 <body>
 <div id="ld" role="status" aria-live="polite">
   <img src="icon-192.png" alt="">
-  <b>현대기사 부품 검색</b>
+  <b>현대기아 부품검색</b>
   <small>불러오는 중…</small>
   <div class="bar"><i></i></div>
-  <div class="late" id="late">조금 오래 걸리고 있어요.<br>화면을 누르면 닫힙니다.</div>
+  <div class="late" id="late">조금 오래 걸리고 있어요.<br>화면을 누르면 닫힙니다.<br><br>
+    회색 금지 표시가 나오면 앱스 스크립트 배포의<br>액세스 권한을 「모든 사용자」로 바꿔 주세요.</div>
 </div>
-<iframe id="app" title="현대기사 부품 검색" allow="clipboard-write"></iframe>
+<iframe id="app" title="현대기아 부품검색" allow="clipboard-write"></iframe>
 
 <script>
   /* ▼ 앱스 스크립트 「웹 앱」 배포 주소 (…/exec) — 새 배포를 만들면 여기만 바꾸면 됩니다 */
-  var APP_URL = 'https://script.google.com/macros/s/AKfycbxV7xPZLVBnrJM_W3M08cyIIqVuZUTWWu0qeEF-0qUArkL5cfyKxADoGfxIfwp85oI/exec';
+  var APP_URL = 'https://script.google.com/macros/s/여기에_배포_주소/exec';
 
   var ld = document.getElementById('ld');
   function hide(){ if (!ld) return; ld.style.opacity = 0; var x = ld; ld = null; setTimeout(function(){ x.remove(); }, 260); }
 
-  // 주소 뒤 ?q=N9002 같은 것은 그대로 웹앱에 넘김
-  document.getElementById('app').src = APP_URL + location.search;
+  if (APP_URL.indexOf('/exec') < 0 || APP_URL.indexOf('여기에') >= 0) {
+    ld.querySelector('small').textContent = 'index.html의 APP_URL에 앱스 스크립트 /exec 주소를 넣어 주세요';
+  } else {
+    document.getElementById('app').src = APP_URL + location.search;
+  }
 
   // 웹앱이 첫 화면을 다 그리면 알려 줌 → 로딩 화면 닫기
   window.addEventListener('message', function(e){ if (e.data === 'partsReady') hide(); });

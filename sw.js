@@ -1,5 +1,5 @@
 /* 설치형 앱용 서비스 워커 — 감싸기 페이지·아이콘만 저장, 부품 데이터는 항상 새로 불러옴 */
-const CACHE = 'parts-wrap-v1';
+const CACHE = 'parts-wrap-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -1,6 +1,6 @@
 {
-  "name": "현대기사 부품 검색",
-  "short_name": "부품검색",
+  "name": "현대기아 부품검색",
+  "short_name": "현대기아 부품검색",
   "description": "현대·기아 스마트키 부품 검색과 범용키 호환 정보",
   "lang": "ko",
   "start_url": "./",
