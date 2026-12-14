@@ -1,0 +1,16 @@
+{
+  "name": "현대기사 부품 검색",
+  "short_name": "부품검색",
+  "description": "현대·기아 스마트키 부품 검색과 범용키 호환 정보",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0D12",
+  "theme_color": "#0B0D12",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
